@@ -42,36 +42,26 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    override fun onStop() {
-        super.onStop()
-        try {
-            unbindService(viewModel.serviceConnection)
-        } catch (e: IllegalArgumentException) {
-
-        }
-    }
 }
 
 @Composable
-fun MyScreen(viewModel: MyViewModel) {
+fun MyScreen(viewModel: MyViewModel ) {
     val context = LocalContext.current
-    val count by viewModel.count.collectAsStateWithLifecycle(0)
-    val enabled by viewModel.isEnabled.collectAsStateWithLifecycle(true)
 
     Box(
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
-                text = "Счет: ${count}",
+                text = "Счет: ${viewModel.count}",
             )
-            Spacer(modifier = Modifier.height(16.dp))
+
+            Spacer(modifier = Modifier.height(20.dp))
+
             Button(
-                onClick = { viewModel.startAndBind(context) },
-                enabled = enabled
+                onClick = { viewModel.startService(context) },
+                enabled = !viewModel.isRunning
             ) {
                 Text("Start")
             }
